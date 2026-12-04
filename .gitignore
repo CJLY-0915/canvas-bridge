@@ -1,0 +1,16 @@
+node_modules/
+
+# 本机 Hub 运行时状态（serverId、secret、信任记录）
+hub.json
+hub.json.log
+test/hub-test.json
+test/hub-test.json.log
+
+# 构建产物：插件 ZIP 由 npm run prepack 生成，候选包与 .tgz 由 pack:check / npm pack 生成
+dist/
+
+# 内部文档：对比测试记录、调整待办与维护笔记，不上架
+docs/
+
+# 本机 Agent 配置，含本机绝对路径
+.agents/

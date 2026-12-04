@@ -1,0 +1,26 @@
+{
+  "name": "@icedly/canvas-bridge",
+  "version": "1.0.0",
+  "publishConfig": {"access": "public", "registry": "https://registry.npmjs.org/"},
+  "type": "module",
+  "description": "Independent local stdio MCP bridge for the MasterGo canvas-bridge plugin",
+  "repository": {"type": "git", "url": "git+https://github.com/CJLY-0915/canvas-bridge.git"},
+  "homepage": "https://github.com/CJLY-0915/canvas-bridge#readme",
+  "bugs": {"url": "https://github.com/CJLY-0915/canvas-bridge/issues"},
+  "keywords": ["mcp", "model-context-protocol", "mastergo", "design", "canvas"],
+  "bin": {"canvas-bridge": "bin/canvas-bridge.mjs"},
+  "files": ["bin/canvas-bridge.mjs", "server.mjs", "hub.mjs", "service.mjs", "lib/", "manager/index.html", "manager/manage.css", "manager/manage.js", "THIRD_PARTY_NOTICES.md", "dist/canvas-bridge-mastergo-plugin.zip"],
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "start": "node server.mjs",
+    "bridge": "node service.mjs start",
+    "manage": "node service.mjs manage",
+    "bridge:status": "node service.mjs status",
+    "bridge:stop": "node service.mjs stop",
+    "gen:contract": "node scripts/gen-tool-contract.mjs",
+    "prepack": "node scripts/plugin-zip.mjs",
+    "pack:check": "node scripts/check-package.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {"@modelcontextprotocol/sdk": "1.32.2", "ws": "8.23.1"}
+}
